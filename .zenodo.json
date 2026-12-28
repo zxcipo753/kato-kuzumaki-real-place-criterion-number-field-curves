@@ -1,0 +1,41 @@
+{
+  "title": "Real places and Milnor norms for curves over number fields",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
+    }
+  ],
+  "description": "Let B be any finite extension of the function field of a curve over a number field. For a proper B-scheme X, a coherent Euler characteristic c and a class a in the second Milnor K-group of B, the product c times a is a sum of norms from closed points of X exactly when c is even or a has zero quaternion invariant at every ordering whose real closure has no point of X. When the coherent Euler characteristics generate the integers, these invariants describe the full norm quotient. The preprint includes examples over the rational function field and is accompanied by finite computational checks.",
+  "keywords": [
+    "arithmetic geometry",
+    "Milnor K-theory",
+    "Kato-Kuzumaki property",
+    "Euler characteristics",
+    "real places",
+    "arithmetic surfaces"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/kato-kuzumaki-real-place-criterion-number-field-curves",
+      "relation": "isVersionOf",
+      "scheme": "url"
+    }
+  ]
+}

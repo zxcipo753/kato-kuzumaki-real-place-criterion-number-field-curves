@@ -1,0 +1,1619 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[a4paper,textwidth=155mm,textheight=233mm,centering,
+            headheight=14pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Real places and Milnor norms for curves over number fields},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={The strong Kato-Kuzumaki property in Milnor K-theory of degree two (preprint version 1.0.0)},
+  pdfkeywords={Milnor K-theory, real places, Euler characteristics, arithmetic surfaces}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\cdim}{cd}
+\DeclareMathOperator{\cor}{cor}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\Flow}{Flow}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\kk}{K_2^M}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\euler}{\chi(X,\mathcal E)}
+
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\hfil\textsc{Real places and Milnor norms}\hfil
+    \llap{\thepage}}%
+  \def\@evenhead{\small\rlap{\thepage}\hfil\textsc{Peiwei Wu and Qian Peng}\hfil}%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+
+\title{Real places and Milnor norms\\for curves over number fields}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. E-mail: qianpeng@student.unimelb.edu.au}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.85em}
+
+\begin{abstract}
+Let \(B\) be a finite extension of the function field of a curve over a
+number field. For a proper \(B\)-scheme \(X\), a coherent Euler
+characteristic \(c\) of \(X\) and \(a\in\kk(B)\), we prove that
+\(ca\) is a sum of norms from closed points of \(X\) if and only if
+\(c\) is even or \(a\) has trivial quaternion invariant at every ordering
+whose real closure has no point of \(X\). When the Euler characteristics
+generate \(\Z\), these invariants describe the entire norm quotient.
+The proof uses degree-three cohomology on arithmetic surfaces and
+descent along cyclic covers.
+\end{abstract}
+
+\section{The real-place criterion}\label{sec:criterion}
+
+The strong Kato--Kuzumaki property \(C_1^2\) requires every coherent
+Euler characteristic of a proper scheme to annihilate its Milnor
+\(K_2\) norm quotient, over every finite extension of the ground
+field~\cite{KK,Wit}. We treat function fields of curves over number fields.
+
+Let \(F\) be such a function field and \(B/F\) any finite extension.
+Write \(k\) for the algebraic closure of \(\Q\) in \(B\). Then \(k\) is a
+number field and \(B=k(C)\) for a smooth projective geometrically
+integral curve \(C/k\). We take full constants anew in each extension.
+Write \(K(B)=\kk(B)\) additively. For a proper \(B\)-scheme \(X\), put
+\[
+  N(X/B)=N_2(X/B)
+    =\sum_{\substack{E/B\ \mathrm{finite}\\ X(E)\ne\varnothing}}
+        N_{E/B} K(E).
+\]
+By transitivity these are precisely the sums of norms from closed points.
+
+Let \(\Omega_B\) be the compact space of orderings with the Harrison
+topology, and \(B_P\) a real closure at \(P\). Put
+\[
+ D_X=\{P\in\Omega_B\mid X(B_P)=\varnothing\},\qquad
+ \sigma_P\{u,v\}=[u<_P0][v<_P0]\in\F_2 .
+\]
+Here brackets denote indicators. The map \(\sigma_P\) reads the
+quaternion invariant over \(B_P\), with \(1/2\) identified with \(1\).
+The set \(D_X\) is clopen by quantifier elimination over real closed
+fields on a finite affine cover of \(X\).
+
+\begin{theorem}[Real-place criterion]\label{thm:criterion}
+Let \(B/F\) be any finite extension, \(X\) a proper \(B\)-scheme and
+\(\mathcal E\) a coherent sheaf on \(X\). Put \(c=\euler\).
+For every \(a\in K(B)\),
+\begin{equation}\label{eq:test}
+ ca\in N(X/B)
+ \quad\Longleftrightarrow\quad
+ (c\bmod 2)\,\sigma_P(a)=0\quad\text{for all }P\in D_X .
+\end{equation}
+\end{theorem}
+
+\pagebreak[3]
+Here \(\euler=\sum_j(-1)^j\dim_B H^j(X,\mathcal E)\).
+Write \(C(D,\F_2)\) for continuous functions, with zero group if
+\(D\) is empty. Set \(\sigma=(\sigma_P)_{P\in\Omega_B}\) and
+\(K^+(B)=\ker\sigma\).
+
+\begin{theorem}\label{thm:quotient}
+For \(B\) and \(X\) as above there is an exact sequence
+\begin{equation}\label{eq:quotient}
+ 0\longrightarrow
+ \frac{K^+(B)}{K^+(B)\cap N(X/B)}
+ \longrightarrow \frac{K(B)}{N(X/B)}
+ \xrightarrow{\ \sigma|_{D_X}\ } C(D_X,\F_2)
+ \longrightarrow 0 .
+\end{equation}
+Every \(\euler\) annihilates the left term. If \(X\ne\varnothing\),
+write \(B_v=k_v(C)\) and \(X_v=X_{B_v}\) for \(v\mid\infty\).
+The left term is also the kernel of
+\begin{equation}\label{eq:localize}
+ \frac{K(B)}{N(X/B)}\longrightarrow
+ \prod_{v\mid\infty}\frac{K(B_v)}{N(X_v/B_v)} .
+\end{equation}
+For \(c\) and \(a\) as in Theorem~\ref{thm:criterion}, \(ca\) is a sum
+of point norms over \(B\) if and only if its restrictions are sums of
+point norms over all the \(B_v\).
+\end{theorem}
+
+Section~\ref{sec:arch} describes the image of \eqref{eq:localize}.
+For \(X=\varnothing\) every coherent Euler characteristic is zero
+and \eqref{eq:test} is immediate.
+
+\begin{corollary}\label{cor:hyp}
+If the coherent Euler characteristics of \(X\) generate \(\Z\), then
+\(K(B)/N(X/B)\simeq C(D_X,\F_2)\). In particular, for a hypersurface of
+degree \(1\le d\le n\) in \(\mathbf P^n_B\), point norms generate \(K(B)\)
+if and only if \(X(B_P)\ne\varnothing\) for every ordering \(P\).
+\end{corollary}
+
+\begin{proof}
+The left term of \eqref{eq:quotient} vanishes under the stated
+hypothesis. For a hypersurface the defining exact sequence gives
+\(\chi(X,\OO_X)=1-(-1)^n\binom{d-1}{n}=1\). If \(D_X\) is nonempty
+the constant function \(1\) on it is nonzero.
+\end{proof}
+
+\begin{corollary}\label{cor:strong}
+The field \(F\) has the strong \(C_1^2\) property if and only if
+\(F\) admits no ordering.
+\end{corollary}
+
+\begin{proof}
+Every ordering of a finite extension restricts to one of \(F\).
+If \(F\) is nonorderable, \eqref{eq:test} therefore applies with
+empty \(D_X\) in every extension. If \(F\) is orderable, the conic
+\(x^2+y^2+z^2=0\) has Euler characteristic one and no point over
+any real closure. The class \(\{-1,-1\}\) has invariant \(1\) at
+every ordering, so it cannot be a sum of point norms.
+\end{proof}
+
+\subsection*{Outline of the proof}
+
+The signature calculation in \sect{sec:signs} gives exactness in
+\eqref{eq:quotient}. The main inclusion is
+\begin{equation}\label{eq:plus}
+                       c K^+(B)\subseteq N(X/B).
+\end{equation}
+For odd \(c\) this suffices. For even \(c\) we must show that \(c\)
+annihilates the whole quotient. Applying \eqref{eq:plus} to \(2a\)
+alone would give a factor of two too many.
+
+We first fix a prime \(\ell\) and a cyclic extension of degree \(\ell\).
+The obstruction to being a cyclic norm is a relative degree-three
+cohomology class. We realize classes with zero real restrictions by
+assigning local invariants to flags of an arithmetic surface
+(\S\S\ref{sec:relative}--\ref{sec:flags}). At a horizontal divisor
+the invariants satisfy a single reciprocity equation over a number
+field. To use this equation we must choose one value for the divisor
+at all its finite places. Connectedness of a graph of fixed flags,
+compatible choices of potentials and comparison of valuations give
+these values (\S\S\ref{sec:fixed}--\ref{sec:lifts}). Intervals of
+valuations then relate the values at crossing components and yield
+cyclic descent (\S\S\ref{sec:crossings}--\ref{sec:descent}).
+Finally, even symmetric powers supply real points at the prime two
+(\sect{sec:euler}). Examples in \sect{sec:examples} show why the
+orderings and the Euler multiplier both matter.
+
+\section{Real signatures and point norms}\label{sec:signs}
+
+\begin{lemma}\label{lem:signs}
+The map \(K(B)\to C(\Omega_B,\F_2)\) is onto.
+\end{lemma}
+
+\begin{proof}
+A clopen subset is given by a finite Boolean combination of strict signs of nonzero
+rational functions, by compactness. Work on the disjoint union
+\[
+  M=\coprod_{v:k\hookrightarrow\R} C_v(\R).
+\]
+Each \(C_v\) is the base change of \(C\) at the indicated embedding. Thus \(M\) is a
+finite union of circles, possibly empty. We can test the signs on \(M\) away from
+finitely many zeros and poles. Indeed an ordering of \(B\) restricts to a real
+embedding of \(k\). Its generic point in a real closure satisfies the signs of the
+given finite list and avoids any prescribed proper closed subset defined over \(k\).
+The same existential conditions hold in \(\R\) by real closed field transfer over the
+ordered algebraic constants. Conversely, an open arc realizing the conditions contains
+a point avoiding every proper \(k\)-closed subset, by countability, and hence gives an
+ordering. This argument also applies to a finite list enlarged during a construction.
+A finite set of exceptional algebraic points can always be removed together with its
+conjugates.
+
+We construct a symbol for the indicator of each arc in a suitable finite partition,
+omitting the algebraic endpoints. Fix a nonconstant \(t\in k(C)\). Cut each circle at
+the zeros and poles of the list, the poles and critical points of \(t\), and, if
+needed, additional algebraic points. Algebraic points are dense on each smooth arc by
+a local étale coordinate and density of rational values. The function \(t\) is finite
+and strictly monotone on each open piece. At each endpoint \(e\) take \(u_e\in B\) of
+order one at the corresponding closed point of \(C\). Near that real branch \(u_e\)
+has a simple zero.
+
+Cut off a short interval at each end, with new endpoint at a rational level \(t=r\) in
+the piece. Choose the intervals disjoint and short enough that \(u_e\) has no further
+zero or pole there. If \(t\) has a pole at \(e\), choose \(r\ne0\) and use \(1/t-1/r\)
+for this new endpoint. In the pole case we shorten the interval so that it avoids all
+zeros of \(t\). In the finite case use \(t-r\). The product of this function with
+\(u_e\) has simple zeros at the two ends of the short interval and no other zeros or
+poles on its closure. On the remaining middle interval the two rational level
+functions \(t-r_1,t-r_2\) do the same job. In each case choose the overall sign of the
+product \(a\) so it is negative on the interval and positive just beyond both ends.
+
+There is a rational function \(b\in B\), regular on \(M\), negative on this closed
+interval and positive outside a slightly larger open interval on which the only extra
+parts have \(a>0\). Indeed, embed \(C\) in projective space over \(k\). The functions
+\(x_i x_j/\sum x_s^2\) are regular on \(M\) and separate points in each fibre. The
+algebra they generate with constants in \(k\) has uniform closure containing the real
+constants and separating the embeddings as well. Apply real Stone--Weierstrass to a
+continuous separator of the two disjoint compact sets. The second sign separates the
+chosen interval from intervals at other real conjugates of its endpoints. Thus
+\(\sigma\{a,b\}\) is the required indicator away from finitely many algebraic points.
+Summing the indicated symbols and applying the preceding sign test proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:sheet}
+The image \(\sigma(N(X/B))\) is precisely the space of functions vanishing on \(D_X\).
+\end{lemma}
+
+\begin{proof}
+For a finite extension \(E/B\), restriction of orderings \(p\colon
+\Omega_E\to\Omega_B\) has finite fibres and admits clopen sheets over a finite clopen
+partition of its image. To see this, order the distinct real roots of a primitive
+polynomial in \(B_P\). Each root gives one extension of the ordering and they give
+distinct orderings since an ordered automorphism of a real closure over the base fixes
+the ordered roots of each polynomial. Root counts, root indices and the signs of
+elements at an indexed root are real closed field formulas. Quantifier elimination
+gives the clopen partitions and continuity in both directions. Base change to \(B_P\)
+and transfer give
+\[
+  \sigma_P(N_{E/B}z)=\sum_{Q\mid P}\sigma_Q(z).
+\]
+Indeed each real factor contributes its entry and a complex factor contributes zero,
+by reduction modulo two and the norm-residue isomorphism~\cite{MS}.
+
+The images for \(E\) with \(X(E)\ne\varnothing\) cover the complement of \(D_X\),
+since the coordinates of a real closure point are algebraic over \(B\). A compact
+clopen support there has a finite disjoint clopen partition subordinate to these
+images and their sheets. Realize the indicator of one lifted sheet at a time by
+Lemma~\ref{lem:signs} for \(E\) and take norms. A single sheet suffices even when the
+number of real sheets is even. The transfer formula gives the reverse inclusion.
+\end{proof}
+
+Every continuous function on the clopen bad set extends by zero, and
+Lemma~\ref{lem:signs} realizes this extension. These statements give exactness
+of~\eqref{eq:quotient}, independently of~\eqref{eq:plus}.
+
+For odd \(c\), if the signature condition in~\eqref{eq:test} holds,
+Lemma~\ref{lem:sheet} gives \(n\in N(X/B)\) with \(a-n\in K^+(B)\).
+Then~\eqref{eq:plus} implies \(ca=c(a-n)+cn\in N(X/B)\). For even \(c\) we
+prove \(cK(B)\subseteq N(X/B)\) in~\sect{sec:euler}. Necessity in~\eqref{eq:test} follows
+in both cases from Lemma~\ref{lem:sheet}.
+
+\section{Relative cohomology and cyclic norms}\label{sec:relative}
+
+\subsection{Detection at the real closures}\label{sec:detection}
+Fix a prime \(\ell\). Write \(A=\Q_\ell/\Z_\ell\), \(H(D)=H^3(D,A(2))\) for
+characteristic-zero fields \(D\) and \(H_0(D)\) for the kernel of restrictions to real
+closures at all orderings. For each \(r\ge1\)
+\begin{equation}\label{eq:torsion}
+  H^3(D,\Z/\ell^r(2))=H(D)[\ell^r].
+\end{equation}
+Indeed \(H^2(D,A(2))=K(D)\otimes A\) by the degree-two norm-residue theorem~\cite{MS}.
+Its divisibility gives~\eqref{eq:torsion} by the coefficient sequence. Restriction and
+corestriction preserve the zero-real subgroups by base change to real closed fields.
+
+For \(D=k(C)\) as in~\sect{sec:criterion}, a class in \(H(D)[\ell]\) belongs to
+\(H_0(D)\) exactly when it vanishes over every archimedean curve
+field \(k_v(C)\). Complex places and odd primes follow from
+cohomological dimension. We explain detection at a real place when
+\(\ell=2\).
+
+Put \(R=\R(C)\) at the chosen embedding. By Tsen's theorem
+\(R(i)\) has \(2\)-cohomological dimension at most one. The quadratic
+restriction--transfer sequence therefore makes multiplication by
+\(u=(-1)\) injective in mod-two cohomology in degrees at least two.
+By the norm-residue theorem~\cite{Voe}, after inverting \(u\) the
+degree-zero part of the graded ring is generated by \(x_a=(a)/u\)
+for \(a\in R^\times\). It is Boolean since \(x_a^2=x_a\).
+Its unital maps to \(\F_2\) correspond to orderings, with \(x_a=1\)
+meaning negative. Indeed,
+\[
+  x_{-1}=1,\qquad x_{ab}=x_a+x_b,\qquad x_a x_{1-a}=0\quad(a\ne1).
+\]
+If \(a,b\) were positive with negative sum, applying the last relation
+to \(a/(a+b)\) would give a contradiction. Conversely signs define
+such a map by the Steinberg relation. A Boolean ring is detected by
+its maps to \(\F_2\), so a degree-three class vanishing at all
+orderings is zero, since inverting \(u\) loses no such class.
+
+Thus zero real restrictions over \(D\) imply vanishing over \(R\).
+Conversely a finite symbol expression for a nonzero evaluation at an
+ordering of \(D\) uses only finitely many signs. The arc test of~\sect{sec:signs}
+realizes them at a real embedding on an open arc. A one-sided germ
+there gives an ordering of the real curve field with the same
+evaluation. This proves the equivalence on prime torsion.
+
+\subsection{Archimedean norm groups}\label{sec:arch}
+
+Assume \(X\ne\varnothing\). The motivic calculation~\eqref{eq:norm} below is valid for
+any characteristic-zero field. Apply it with \(D=B_v\) and \(D(i)/D\) when \(v\) is
+real. Over \(D(i)\) the group \(K(D(i))\) is divisible by every positive integer, by
+Tsen and the degree-two norm-residue theorem. A single finite point field after this
+extension suffices to generate \(K(D(i))\) by norms, since its degree times the group
+already lies in the norm image. Hence
+\[
+  N_{D(i)/D}K(D(i))\subset N(X_D/D).
+\]
+Any element of \(K^+(D)\) maps by~\eqref{eq:norm} to a degree-three class zero at all
+orderings of \(D\), by restriction of~\eqref{eq:norm} to real closures. The detection
+argument above shows it is zero over \(D\). Thus \(K^+(D)\subset N(X_D/D)\). If \(v\)
+is complex the entire quotient is zero by the same divisibility argument.
+
+Lemmas~\ref{lem:signs} and~\ref{lem:sheet} work also over \(D\) and its finite
+extensions. Those with complex constants have no orderings. With real constants use
+the same circle proof on the smooth projective curve over \(\R\), taking \(\R\) as
+constants in the approximation step. For the passage from a real open arc to an
+ordering, replace the countability argument by a one-sided germ at an interior smooth
+point, using the embedding into the Laurent series field of its local parameter. Real
+closed field transfer over \(\R\) gives the reverse test. We conclude that
+\begin{equation}\label{eq:arch}
+  K(B_v)/N(X_v/B_v)
+                  \simeq C(D_{X_v},\F_2)\qquad(v\ \mathrm{real}).
+\end{equation}
+Restriction \(p\colon\coprod_{v\ \mathrm{real}}\Omega_{B_v}\to\Omega_B\) is onto.
+Every finite sign neighbourhood of an ordering of \(B\) has a lift at the indicated
+embedding by the arc test, and the image is compact. Also
+\(D_{X_v}=p^{-1}(D_X)\cap\Omega_{B_v}\) by real closed field transfer. Consequently
+the map in~\eqref{eq:localize} is precisely the map in~\eqref{eq:quotient} followed by
+pullback along this surjection on the sets of insoluble orderings. Its image consists
+of the continuous functions constant on the fibres of that restriction, since a
+continuous surjection from a compact space onto a Hausdorff space is a quotient map.
+In particular its kernel equals the left term of~\eqref{eq:quotient}. Together
+with~\eqref{eq:test}, this proves the archimedean assertion of
+Theorem~\ref{thm:quotient}.
+
+\subsection{The integral cyclic norm quotient}\label{sec:cyclic}
+
+Let \(L/B\) be cyclic of prime degree \(\ell\), with specified generator \(\tau\)
+of \(G=\operatorname{Gal}(L/B)\). For \(E/B\) finite and linearly disjoint
+from \(L\), put \(D=EL\) and write
+\[
+  R(E)=\ker(H(E)\longrightarrow H(D)),\qquad R_0(E)=R(E)\cap H_0(E).
+\]
+Trace shows that \(\ell\) kills both groups.
+
+\begin{proposition}\label{prop:norm}
+With compatible generators there is a natural isomorphism
+\begin{equation}\label{eq:norm}
+  K(E)/N_{D/E}K(D)\ \simeq\ R(E).
+\end{equation}
+It commutes with restriction and transfer. In particular \(K^+(B)\)
+maps into \(R_0(B)\).
+\end{proposition}
+
+\begin{proof}
+Take the étale motivic complex \(M=\Z(2)\). Its field hypercohomology in degrees
+\(2,3,4\) is \(K(E),0,H^3(E,\Q/\Z(2))\), respectively. We use the field comparison and
+rational triangle of Kahn~\cite[Lemma~2.5 and Theorem~2.6]{Kahn} and the weight-two
+calculation of Izquierdo and Lucchini Arteche~\cite[\S\S2--3]{ILA}. For the
+augmentation ideal \(I\) use
+\[
+  \begin{gathered} 0\to I\to\Z[G]\to\Z\to0,\\
+ 0\to\Z\xrightarrow{\sum_{g\in G}g}\Z[G]\xrightarrow{\tau-1} I\to0. \end{gathered}
+\]
+Tensor both sequences with \(M\). Shapiro's lemma and the vanishing in degree three
+over \(D\) identify the norm cokernel with \(H^3(E,I\otimes M)\), then identify that
+group with the kernel of restriction in degree four. Restriction followed by trace
+multiplies by \(\ell\), so this kernel is killed by \(\ell\). Taking the
+\(\ell\)-primary part now gives~\eqref{eq:norm} for the integral norm cokernel.
+
+The triangles come by restriction from \(B\), so the connecting maps commute with
+trace, giving compatibility with \(N_{E/B}\) and \(\cor_{E/B}\). They also commute
+with restriction, with split induced algebras allowed. In particular \(K^+(B)\) maps
+into \(R_0(B)\). Indeed, the real target vanishes at an odd prime. At two the quotient
+over a real closure is killed by two and \(K(B_P)/2\) is detected by \(\sigma_P\).
+\end{proof}
+
+\begin{proposition}[Cyclic descent]\label{prop:cyclic}
+Suppose \(Y/B\) is smooth projective geometrically integral and
+\(\ell\nmid\chi(Y,\OO_Y)\). Call \(E\) \emph{admissible} if \(E/B\) is finite,
+disjoint from \(L\), and \(Y(E)\ne\varnothing\). Then
+\begin{equation}\label{eq:cyclic}
+  R_0(B)=\sum_{E\ \mathrm{admissible}}
+                                      \cor_{E/B}R_0(E).
+\end{equation}
+\end{proposition}
+The inclusion from right to left follows from base change for trace,
+since \(E\otimes_B L=EL\) for admissible \(E\). Sections~\ref{sec:flags}--\ref{sec:descent}
+prove the reverse inclusion, allowing a nontrivial action on the constants of \(L\).
+
+\section{Finite flags on an arithmetic surface}\label{sec:flags}
+
+A model \(S\) of a curve field \(B\) is a regular integral projective flat surface
+over \(\OO_k\) with generic curve \(C\). Take the reduced fibres to have strict normal
+crossings, without any condition on multiplicities. Such models, with a finite set of
+horizontal divisors made regular, disjoint and transverse to the fibres, follow from
+resolution of excellent surfaces and embedded resolution of curves~\cite{Lipman,Liu}.
+Only finitely many fibres require modification. A horizontal divisor is finite over
+the base, since it is proper and quasi-finite. Its normalization is the spectrum of
+the ring of integers of its number field.
+
+Use the incidence graph with vertices the prime divisors \(V\) and closed points \(z\)
+of \(S\). An edge from \(V\) to \(z\) is a point of the normalization of \(V\) above
+\(z\). This branch convention is also used on normal models. All points here are
+scheme points, so residue degrees are retained. Write \(\Gamma(S)\) for this graph. A
+\emph{flow} has finite support, values in \(\Lambda=A[\ell]\simeq\F_\ell\) via
+\(1/\ell\mapsto1\), and outgoing minus incoming sum zero at every vertex, including
+horizontal divisors. Denote the group of flows by \(\Flow(S,\Lambda)\). For each flag
+\(b=(V,\widetilde z)\) use the invariant
+\begin{equation}\label{eq:flag}
+  a_b(\alpha)=\operatorname{inv}_{\widetilde z}
+                                      (\partial_V\alpha).
+\end{equation}
+The first residue is a Brauer class of the divisor field. At a horizontal divisor the
+first residue comes from the ordinary characteristic-zero residue sequence. Only the
+ramified summand enters~\eqref{eq:flag}. At its finite places the unramified
+degree-three part vanishes after localization of the residue field. We always use the
+parameter in the last slot of a residue.
+
+\subsection{Local degrees and residue characteristic}\label{sec:degrees}
+
+A cyclic cover can be wildly ramified along a whole fibre. At a vertical prime the
+first residue field \(U\) is a global function field of characteristic \(p\). For the
+henselian discrete valuation field \(J\) there, residue gives
+\(H(J)[\ell]\simeq\Br(U)[\ell]\). Away from \(p\) this follows from the split residue
+sequence and \(\cdim_\ell U\le2\).
+
+For \(\ell=p\), use Kato's dimension bound for complete discretely valued
+fields and his splitting of the kernel of restriction to the maximal
+unramified extension~\cite[Theorem~3 and its corollary]{Kato82},
+as discussed in~\cite[\S5]{HW}. Here \(U\)
+has \(p\)-rank one. Its separable closure has the same \(p\)-rank, and every finite
+extension of that closure is separably closed with zero Brauer group. Thus the
+separable closure has Kato \(p\)-dimension one. Consequently the maximal unramified
+extension of \(J\) has \(\cdim_p\le2\), by applying the bound after completion.
+Henselian discrete fields of characteristic zero and their completions have the same
+finite separable extension theory in this use. It follows that all of \(H(J)[p]\) lies
+in the kernel to which the splitting applies. Modulo \(p\) the first summand
+\(H_p^3(U)\) vanishes by \(\Omega_U^2=0\), and the second is \(H_p^2(U)=\Br(U)[p]\),
+with inverse given by an inertial lift and cup with a parameter. This also applies to
+the henselization of \(U\) at a closed point. We used~\eqref{eq:torsion} to pass to
+prime torsion.
+
+At a full flag, henselize first at the divisor and then take the unramified extension
+corresponding to the henselization of its residue at the indicated point. Its
+degree-three group with \(A(2)\) coefficients is \(A\) with generator at level
+\(\ell^r\) given by
+\[
+  \chi_0\cup(t)\cup(\pi).
+\]
+Here \(\pi\) is a first uniformizer, \(t\) is a first-stage unit
+lifting a second uniformizer, and \(\chi_0\) is the unramified lift
+of the character of the last finite field taking arithmetic Frobenius
+to \(1/\ell^r\).
+
+We check that the level-one generator has precisely the normalization
+of~\eqref{eq:flag}. At a horizontal flag the localized first residue field
+is the henselization of a number field at a finite place, so the result
+follows from the usual residue sequence
+and local Brauer invariant. At a vertical flag with \(\ell\ne p\)
+the same calculation uses prime-to-\(p\) residues. At a vertical
+flag with \(\ell=p\), the first two factors \(\chi_0\cup(t)\)
+represent the cyclic algebra of a first-stage unramified extension
+and a first-stage unit. This algebra extends over the first valuation
+ring. Its reduction is the cyclic algebra of the character unramified
+at the second stage, inflated from the last finite field, and the
+second uniformizer \(\bar t\). Its Brauer invariant is \(1/p\) with
+our arithmetic Frobenius convention. Cupping the inertial lift with
+\((\pi)\) in the last slot is the inverse to the first residue in
+Kato's splitting. The iterated invariant is therefore \(1/p\), with
+no use of a Kummer description in characteristic \(p\).
+
+At level \(r\), multiplication by \(\ell^{r-1}\) gives the level-one
+generator by~\eqref{eq:torsion} and coefficient compatibility. Since the kernel of
+multiplication by \(\ell\) has order \(\ell\), at most \(\ell^r\)
+elements are killed by \(\ell^r\). The displayed classes attain the
+bound compatibly, giving the asserted identification with \(A\).
+
+\begin{lemma}\label{lem:degree}
+For a prolonged flag \(b'\) above \(b\) with ramification indices
+\(e_1,e_2\) and last residue degree \(f\), restriction and trace satisfy
+\begin{equation}\label{eq:degree}
+  a_{b'}(\res\,\alpha)=e_1 e_2 f\,a_b(\alpha),\qquad
+ a_b(\cor\,\beta)=\sum_{b'\mid b}a_{b'}(\beta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Restriction multiplies the unramified character by \(f\). A unit of value zero for the full
+composed valuation is a norm for this unramified character. Lift a finite-field norm
+at the last residue and then lift at the two henselian stages. Principal units are
+norms by smoothness at \(1\) of the unramified norm map, whose differential is the
+surjective separable trace. Thus such a unit in either slot gives zero. The triangular
+change of parameters has diagonal \(e_1,e_2\). A repeated second parameter gives zero
+using \(\{t,t\}=\{-1,t\}\). This proves the multiplier.
+
+The local degree is \(e_1 e_2 f\). Finiteness of normalization of the excellent
+discrete traits and length modulo a parameter give the degree formula at each step. In
+the second step one tensors the first residue extension with the next henselization,
+retaining its inseparable degree, since this base change is separable. Equivalently
+these are the factors of the finite extension over the henselization of the full
+valuation.
+
+For one factor put \(n=e_1e_2 f\). Given \(y\in A\), choose \(x\in A\)
+with \(nx=y\). In the stated coordinates,
+\[
+  \cor(y)=\cor(\res(x))=nx=y .
+\]
+Thus trace preserves the invariant on that factor even if \(\ell\mid n\).
+Adding the factors proves~\eqref{eq:degree}. We divide in \(A\) before passing to
+\(\ell\)-torsion.
+\end{proof}
+
+\subsection{Realization over a completed local base}\label{sec:local}
+
+Take a regular projective model over the integers of a finite extension \(k_v/\Q_p\)
+with smooth projective geometrically integral generic curve \(C_v\) and strict normal
+crossings reduced fibre. In this local setting we impose no equation at a horizontal
+vertex. Each such divisor has just one finite place.
+
+\begin{lemma}\label{lem:local}
+Formula~\eqref{eq:flag} identifies \(H(k_v(C_v))[\ell]\) with the finite flows
+satisfying the equations at the vertical divisors and closed points.
+\end{lemma}
+
+\begin{proof}
+The successive residue complex of Kato~\cite[\S1]{Kato86} gives the equation at each
+closed point, with the traces from all normalized branches. Trace on finite-field
+characters preserves the value at Frobenius. The vertical equations are global Brauer
+reciprocity~\cite{Milne,NSW}. Finite support follows from localization on the generic
+curve and finite support of the Brauer classes on the finitely many vertical
+components. Conversely, Kato's arithmetic surface Hasse
+principle~\cite[Proposition~5.2]{Kato86} detects a class by the completions at prime
+divisors of this regular proper model. At a vertical divisor~\eqref{eq:flag} detects
+the residue by Brauer--Hasse--Noether, and~\sect{sec:degrees} detects the class. At a
+horizontal divisor the residue field is \(p\)-adic of cohomological dimension two, so
+the residue detects the class. This gives injectivity.
+
+Summing the equations shows that the horizontal entries sum to zero. Localization on
+\(C_v\) gives
+\[
+  H^3(k_v(C_v),\Z/\ell(2))
+ \longrightarrow\bigoplus_{x\in C_v^{(1)}} \Br(k_v(x))[\ell]
+ \longrightarrow H^4(C_v,\Z/\ell(2)).
+\]
+Hochschild--Serre and curve trace identify the last group with \(\Br(k_v)[\ell]\), as
+only bidegree \((2,2)\) contributes. The arrow sums local invariants. Exactness
+realizes the prescribed horizontal entries. After subtracting that class, only
+vertical entries remain. Thus it suffices to realize circuit flows on the vertical
+graph. Write \(b_1\) for its first Betti number, omitting the unused leaves at smooth
+points. There are \(\ell^{b_1}\) such flows.
+
+For a lower bound of the same size, use the perfect pairing of \(H^3(C_v,\Z/\ell(2))\)
+with \(H^1(C_v,\Z/\ell)\) from curve and local duality~\cite{Milne}. The kernel of
+restriction of the first group to the function field is generated by Gysin maps from
+\(H^1(k_v(x),\Z/\ell(1))\). Its annihilator contains all characters trivial at every
+closed point. The graph supplies \(b_1\) independent such characters.
+
+Glue trivial constant torsors over the normalized components along the nodes, by the
+translations of any graph cocycle. Equivalently use the normalization sequence for the
+constant étale sheaf, with one copy per branch at a node and the diagonal at the node
+itself. The kernel of this construction on edge assignments consists of vertex
+differences, since each arithmetic component and point is connected.
+
+These torsors are trivial at every point of the special fibre. They lift uniquely up
+to isomorphism to the proper model by henselian proper base change for finite étale
+covers (nilpotents are immaterial). Restriction to the generic curve is injective on
+these classes by normality of the model. Their pullbacks to the integral closures of
+the horizontal points are trivial by henselianity. This proves the lower bound, even
+at \(\ell=p\) since duality here is on the characteristic-zero curve. Injectivity and
+the circuit count give the claimed realization.
+\end{proof}
+
+\subsection{Global realization with zero real restrictions}\label{sec:global}
+
+\begin{lemma}\label{lem:global}
+Formula~\eqref{eq:flag} gives an isomorphism
+\begin{equation}\label{eq:global}
+  H_0(B)[\ell]\simeq \Flow(S,\Lambda).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Balance.} Base change to each completed finite trait preserves the vertical
+components, closed points and their normalized branches. Horizontal branches are the
+places of the corresponding number fields, precisely the local factors of the global
+closed points. The local invariants agree by residue compatibility (the vertical
+uniformizer and residue field are unchanged). A global class has only finitely many
+horizontal residues by localization on \(C\). Those residues are Brauer classes with
+finite support. At almost all places the reduced fibre is smooth geometrically
+integral, with no circuit, so the local calculation gives finite support overall. The
+real terms in horizontal Brauer reciprocity are zero by~\sect{sec:detection} and
+compatibility of residues with extension to \(\R\). This gives every equation
+in~\eqref{eq:global}.
+
+\emph{Detection.} We use the cohomological Hasse principle for function
+fields over number fields, due in transcendence degree one to
+Kato~\cite{Kato86}. It gives the injection
+\begin{equation}\label{eq:hasse}
+  H^3(k(C),A(2))\ \lhook\joinrel\longrightarrow
+                   \prod_v H^3(k_v(C),A(2)).
+\end{equation}
+This also follows from Jannsen's number-field theorem~\cite{Jannsen}.
+Here \(v\) runs over all places of \(k\), including the real places.
+The field \(k\) is algebraically closed in \(B\), and \(C\) is
+geometrically integral. The local calculation detects
+the finite components of a class in \(H_0(B)[\ell]\). Besides the global horizontal
+points, a local curve may have other closed points, but the class is unramified there
+by spreading to an open of \(C\). Now~\eqref{eq:hasse} gives injectivity.
+
+\emph{Realization.} To prescribe local classes we use duality on a punctured curve.
+Take a finite flow. At each finite \(v\) view the horizontal edges there as entries at
+the corresponding points of \(C_v\), putting zero at every other local closed point.
+By~\sect{sec:local} there is a class \(b_v\) with this flow, zero for almost all
+\(v\). Choose a nonempty finite set \(S_0\) of global closed points containing the
+horizontal support and put \(U=C\setminus S_0\). Even for a purely vertical flow we
+remove at least one closed point. By localization the \(b_v\) lift to
+\(H^3(U_{k_v},A(2))\). Use zero lifts at the other places, including the real places.
+
+Let \(M_U=H^1(\overline U,A(2))\), where the bar means algebraic closure of constants.
+Affineness gives geometric cohomological dimension one. The edge sequence over \(k\)
+and each \(k_v\) is
+\begin{equation}\label{eq:edge}
+  H^3(k,A(2))\longrightarrow H^3(U,A(2))\longrightarrow
+                   H^2(k,M_U)\longrightarrow H^4(k,A(2)).
+\end{equation}
+The last group vanishes. Above degree two the number-field groups are the sums of the
+real ones~\cite{NSW}, and \(H^4(\R,A(2))=0\) by divisibility and the trivial action on
+the double twist. At finite \(v\) the middle arrow is an isomorphism. Let \(d_v\) be
+the images of our lifts in the local \(H^2\)'s.
+
+Write \(M_r=M_U[\ell^r]\), \(M_r^\vee=\operatorname{Hom}(M_r,\mu_{\ell^r})\), and use
+a superscript \(*\) for Pontryagin dual. The finite-module Poitou--Tate
+sequence~\cite{Milne,NSW} is exact at the middle term of
+\[
+  H^2(k,M_r)\longrightarrow\bigoplus_v H^2(k_v,M_r)
+        \longrightarrow H^0(k,M_r^\vee)^* .
+\]
+The resulting test for the tuple \((d_v)\) is vanishing of its summed local pairings with
+\[
+  T^{G_k},\qquad T=\operatorname{Hom}(M_U,A(1)).
+\]
+Indeed \(M_U\) is of finite corank with finite \(\ell^r\)-kernels and is their union.
+Apply the degree-two part of finite-module Poitou--Tate to those kernels and pass to
+the direct limit. The unramified \(H^2\)'s at good finite places are zero, higher real
+cohomology agrees with Tate cohomology here, and the direct limit of the dual finite
+groups is the continuous dual of the inverse limit of the invariants. In detail,
+\(\varprojlim_r (M_r^\vee)^{G_k}=T^{G_k}\) because a character on the union is exactly
+a compatible family. Thus the test requires no surjectivity assumption on transition
+maps of invariant groups.
+
+Geometric localization gives, for \(J_C\) the Jacobian,
+\[
+  0\longrightarrow J_C[\ell^\infty](1)\longrightarrow M_U
+   \longrightarrow \ker\left(A(1)^{\overline S_0}
+                         \xrightarrow{\sum} A(1)\right)\longrightarrow0 .
+\]
+Here \(\overline S_0\) consists of the geometric punctures. The dual of the first term
+with values in \(A(1)\) is \(\operatorname{Hom}(T_\ell J_C,\Z_\ell)\). It has no
+invariants by the Weil bounds at a good place away from \(\ell\). Thus \(T^{G_k}\)
+consists of the invariant vectors of
+\(\Z_\ell^{\overline S_0}/\Z_\ell\mathbf 1\).
+Every such class lifts to a vector constant on each orbit. The differences from any
+lift are a homomorphism from the finite permutation group to \(\Z_\ell\), hence zero.
+It matters that these weights are integral. For two punctures exchanged
+by an involution, the class of \((0,1)\) modulo the diagonal over
+\(\F_2\) is fixed but has no fixed lift in the integral quotient.
+
+Pairing with an orbit indicator sums precisely the invariants of the residues at the
+places of that puncture. Indeed the geometric arrow is the residue arrow, so by
+naturality of~\eqref{eq:edge}, purity and Shapiro its projection to an orbit followed
+by summation induces the sum of Brauer corestrictions. Equivalently one obtains this
+map by applying Hochschild--Serre to the localization triangle of the punctures.
+Corestriction preserves each local invariant, with no extra factor from the local
+degree. The sums vanish by the horizontal equations of the given flow, and the real
+lifts are zero.
+
+It follows that the \(d_v\) come from one \(d\in H^2(k,M_U)\). Lift \(d\)
+using~\eqref{eq:edge}. Its real localizations come from \(H^3(k_v,A(2))\) by the local
+sequences. Choose such preimages at all real places. Subtract the pullback of a single
+class in \(H^3(k,A(2))\) giving those preimages, by number-field localization above
+degree two. Finite localizations do not change. Restriction to \(B\) now gives the
+required tuple with zero real entries. Multiplying by \(\ell\) kills it
+by~\eqref{eq:hasse}, so it belongs to \(H_0(B)[\ell]\) by~\sect{sec:detection}.
+\end{proof}
+
+\section{The fixed graph of a cyclic cover}\label{sec:fixed}
+
+\subsection{Flows on the quotient}\label{sec:flow}
+For \(D=EL\) as in~\sect{sec:cyclic}, take a regular projective model \(T\) of \(D\)
+with \(G\)-action, also allowing a nontrivial action on its full constant field.
+Denote by \(\Gamma(T)^G\) the subgraph of individually stable vertices and edges.
+Stability is setwise stability of the scheme point or normalized branch, so its
+residue field can have a nontrivial action. We take strict normal crossings reduced
+fibres and no interchanged branches at a fixed vertical node. A blowup of such a node
+separates the exchanged branches.
+
+One may work over the integers of the original constants, factoring the structure map
+through the integers of the full constants by normality and properness. To dominate a
+finite collection of models under specified maps of fields, take the normalized
+closure of the generic graph in a product, including translates for equivariance.
+Resolve by the minimal resolution of the normal excellent surface, which lifts
+automorphisms by uniqueness, and perform embedded resolution by point blowups in
+orbits. One can include any finite list of boundary curves.
+
+For a finite extension one can first normalize a prescribed model in the larger field,
+so all prolongations of a displayed divisorial valuation appear, and their strict
+transforms persist. These operations allow common refinements and equivariant
+morphisms. A finite group quotient of a projective model exists as a projective normal
+model here, using a linearized ample bundle obtained by tensoring the translates. We
+use ordinary surface resolution, including over the finitely many bad residue
+characteristics.
+
+\begin{lemma}\label{lem:fixed}
+There is a surjection
+\begin{equation}\label{eq:fixed}
+  \rho_T:R_0(E)\longrightarrow
+                           \Flow(\Gamma(T)^G,\Lambda).
+\end{equation}
+It is injective if \(T\) dominates a regular model of \(E\) as in~\sect{sec:flags} by
+a \(G\)-invariant morphism. Under equivariant maps between covers over \(L\),
+corestriction adds the entries over an edge, omitting contracted edges.
+\end{lemma}
+
+\begin{proof}
+Let \(Q=T/G\). Its function field is \(E\), and \(T\) is its finite normalization in
+\(D\). Prolongations of a flag on \(Q\) form a single orbit by conjugacy for the
+composed valuation. They are either \(\ell\) factors of degree one or one factor of
+degree \(\ell\). The latter corresponds to a fixed edge. For a class in \(R_0(E)\),
+assign to each fixed lift the entry \emph{on \(Q\) before restriction}. Restriction to
+the lift would multiply the entry by \(\ell\). Entries at split flags vanish
+by~\eqref{eq:degree}.
+
+The equations at a possibly singular point of \(Q\) follow by resolving and summing
+the point equations above it, using the component equations on all contracted curves.
+Strict transforms account for the old normalized branches. Vertex equations for
+divisors are unchanged. A vertex with an incident fixed edge is the unique vertex
+above its quotient vertex, by transitivity. Thus these entries are balanced. If \(Q\)
+maps birationally to a regular model as specified, the strict transforms of the
+divisors on that model detect the class by~\eqref{eq:global}, proving injectivity.
+
+Conversely, transfer a fixed flow to its quotient flags and put zero at split flags.
+This is balanced on \(Q\). On a regular resolution of \(Q\), retain the entries on the
+normalized old divisors. Over each changed point the exceptional curve is connected by
+proper birationality and normality. In its finite incidence graph retain all its
+components, intersection points and attachments of the finitely many nonzero old
+entries. The sum of the demands imposed by the old incidences is zero. Route these
+demands on a spanning tree, putting zero on other new edges. In detail, at a leaf give
+the tree edge exactly the signed value canceling the current divergence there, and add
+that divergence to the demand of its neighbour. The last demand is zero. At points
+with zero-dimensional fibre the resolution is an isomorphism locally. This produces a
+finite flow on the resolution.
+
+By~\eqref{eq:global} it is realized by a class with zero real restrictions. Each
+divisor of \(T\) lies over a divisor of \(Q\) by finiteness. At its flags restriction
+is zero by the assigned zeros or the local degree \(\ell\) in~\eqref{eq:degree}.
+Detection on \(T\) gives zero restriction, proving surjectivity.
+
+For a morphism of such covers, the source quotient maps by a proper birational
+morphism to the finite normalization of the target quotient in the new field. In
+particular all prolongations of a target divisorial valuation occur, and taking
+normalizations of the divisors displays the second valuations as well.
+Apply~\eqref{eq:degree} at a nonsplit target flag. Only nonsplit quotient flags
+upstairs contribute, each with its own unique fixed edge. A contracted divisor has no
+target flag. The zero-real condition is preserved by trace. This proves the last
+assertion.
+\end{proof}
+
+\subsection{Connectedness over a number field}\label{sec:connected}
+
+\begin{lemma}\label{lem:connected}
+The part of \(\Gamma(T)^G\) consisting of all edges and their endpoints is nonempty
+and connected. It contains every fixed divisor.
+\end{lemma}
+
+\begin{proof}
+Let \(m\) and \(m'\) be the full constant fields of \(E\) and \(D\). Then
+\((m')^G=m\). Either \(m'=m\) or \(m'/m\) is cyclic of degree \(\ell\). There are
+fixed vertical components at infinitely many different finite places of \(m\). Take
+good fibres geometrically integral over the residue field of the full constants,
+choosing inert places in the second case. Every fixed horizontal divisor joins some
+fixed vertical component. Indeed the action on its number field is either trivial or
+cyclic of prime order, so infinitely many finite places are fixed, using Chebotarev in
+the latter case~\cite{FJ,NSW}. At a fixed place its centre is fixed, and a vertical
+branch there is fixed since inversions were removed.
+
+We show that any two fixed vertical components over distinct places of \(m\) can be
+joined by one fixed horizontal divisor and two of its fixed flags. The same-place case
+then follows by using a third good place. First we construct a suitable local flag on
+each chosen component \(W\) over \(v\).
+
+There are infinitely many fixed closed points of \(W\). For a trivial action on its
+function field this is immediate. For a faithful action apply Chebotarev to the cyclic
+extension of global function fields of the quotient and \(W\), at unramified places
+with generating Frobenius, allowing degrees in the required constant-field congruence
+class. Choose \(P\) off all crossings and off the closures of the finitely many
+ramification points of the generic cover of curves \(C_D\to C_E\) over \(m\). Here
+\(C_D\) is viewed as an \(m\)-curve, possibly with enlarged constants.
+
+\emph{A local horizontal branch.} Write \(R=\widehat{\OO}_{T,P}\), with finite residue
+\(u\), and let \(x\) cut out \(W\). If \(\tau\) acts faithfully on \(u\), put
+\(R'=R\), \(u'=u\), \(\delta=\tau\). Otherwise take the finite étale local extension
+\(R'/R\) of residue degree \(\ell\) and lift \(\tau\) together with a generating
+residue automorphism of \(u'/u\) to \(\delta\) on \(R'\). Existence and uniqueness
+follow by the finite étale equivalence for a henselian local ring applied to the
+pullback by \(\tau\). Its \(\ell\)-th power is the identity. Thus \(\delta\) acts
+faithfully on \(u'\) in either case.
+
+The line of \(x\) in the cotangent space is preserved. Complete \(x\) to parameters
+\(x,y\) in \(R'\). Modulo the line of \(x\), the images of \(\delta^j y\) are
+\(c_j\bar y\) with \(c_j\ne0\). The function
+\(a\mapsto\sum_{j=0}^{\ell-1}c_j\delta^j(a)\) on \(u'\) is nonzero by independence of
+distinct field automorphisms. Choose a nonvanishing value, lift \(a\), and form
+\[
+  z=\sum_{j=0}^{\ell-1}\delta^j(\widetilde a y).
+\]
+Then \(z\) is invariant and \(x,z\) are parameters. Independence of automorphisms
+applies even in residue characteristic \(\ell\).
+
+The complete DVR \(R'/(z)\) is finite over \(\OO_{m_v}\). The base parameter is a unit
+times a positive power of \(x\), and the residue extension is finite, so lifts of a
+basis modulo the base parameter generate by completeness. Its generic point maps to a
+closed point \(y_v\) of \((C_D)_{m_v}\), with an invariant image and centre \(P\).
+Indeed the induced morphism is equivariant for \(\delta\) and \(\tau\), and the finite
+local field of the point has a unique place. Its image \(x_v\) on \((C_E)_{m_v}\) is
+off the branch locus. Over \(x_v\) the fixed point \(y_v\) is a single field factor of
+degree \(\ell\), since the cover there is a \(G\)-torsor.
+
+\emph{Simultaneous approximation.} We prescribe the two local zeros \(x_v\) on \(C_E\)
+at the two distinct places. Take a sufficiently high power of a very ample line bundle
+on \(C_E/m\). Over each \(m_v\) choose a section with a simple zero at \(x_v\) by
+surjectivity on the first jet there, using the vanishing of \(H^1\) after subtracting
+twice the closed point. In a sufficiently small neighbourhood of this section a zero
+persists near \(x_v\) over the same local extension by the implicit function theorem.
+It has the same degree, since its distinct conjugates stay separated. Over it the
+étale fibre stays a field of degree \(\ell\) with the same centre \(P\) upstairs.
+Indeed the simple points in a splitting field vary in disjoint neighbourhoods permuted
+as before by local Galois, and reduction to \(P\) is open in the local topology of the
+proper model. Shrink the neighbourhoods accordingly.
+
+The incidence of a zero with a section in the complete linear system is a projective
+bundle over \(C_E\), hence integral, generically finite and separable over the
+parameter space. Hilbert irreducibility with weak approximation over the number field
+\(m\)~\cite{FJ} gives a single \(m\)-section in these two open sets with integral
+reduced zero divisor \(h\), disjoint from the branch locus. The two local zeros
+specify places of \(h\). At each, the fibre of the generic cover is a field of degree
+\(\ell\), so globally there is a single horizontal \(H\) above \(h\), and the
+indicated places of \(H\) are fixed. The two centres are the prescribed smooth points
+of the components. The path through \(H\) proves the lemma.
+\end{proof}
+
+\section{Compatible potentials on covers with a point}\label{sec:potentials}
+
+Suppose~\eqref{eq:cyclic} fails. Choose \(b\in R_0(B)\) outside the indicated sum and
+a \(G\)-model \(T\) of \(L\) dominating a regular model of \(B\) as in
+Lemma~\ref{lem:fixed}. Mark the horizontal divisors above all nonzero horizontal
+residues of \(b\). Resolve these with the fibres, making the marked divisors regular,
+disjoint and transverse at smooth points of the reduced fibres. Retain the
+no-inversions convention. By~\eqref{eq:fixed} and linear separation over \(\Lambda\)
+there is an antisymmetric edge function \(\omega\) on \(\Gamma(T)^G\) such that
+\begin{equation}\label{eq:separate}
+  \langle\omega,\rho_T(b)\rangle\ne0,\qquad
+ \langle\omega,\rho_T(\cor_{E/B}d)\rangle=0
+\end{equation}
+for every admissible \(E\) and \(d\in R_0(E)\). Indeed, one extends a linear form to
+the direct sum of the edge spaces. Only the flow needs finite support.
+
+On any admissible cover \(T_E\) of \(EL\) mapping equivariantly to \(T\), pull
+\(\omega\) back by giving zero to contracted edges. By~\eqref{eq:fixed} this pullback
+kills every fixed flow. In particular its integral on any finite closed walk is zero.
+By Lemma~\ref{lem:connected} we may integrate along paths from any base vertex on the
+connected part with edges. The resulting function \(f_E\) on vertices satisfies
+\(\omega_E(UV)=f_E(V)-f_E(U)\), where \(\omega_E\) denotes the pullback. The set
+\(\mathcal P_E\) of these potentials is an affine line for the additive group
+\(\Lambda\).
+
+For an equivariant morphism of covers, pullback gives a bijection of these affine
+lines. A fixed divisor may contract to a point, but that point is fixed and incident
+to a fixed vertical branch by the no-inversions convention. Thus the pullback is
+defined and preserves differences and addition of constants. Common refinements give
+canonical identifications among models of a given field. More generally every
+\(B\)-embedding \(E\to E'\) of admissible fields extends uniquely to an
+\(L\)-embedding of their composites with \(L\). By resolving graphs this induces a
+bijection \(\mathcal P_E\to\mathcal P_{E'}\), functorial by common refinement. These
+identifications concern the affine lines so far, without any chosen origins.
+
+\begin{lemma}\label{lem:compatible}
+Potentials \(f_E\in\mathcal P_E\) can be chosen compatibly with every one of these embeddings.
+\end{lemma}
+
+\begin{proof}
+Given a finite extension \(N/B\), there is a finite point field \(A_*/B\) of \(Y\)
+linearly disjoint from \(N\). If \(Y\) has dimension zero take \(B\). Otherwise use a
+generically finite separable projection from an open of \(Y\) to affine space. By
+geometric integrality its function field is regular over \(B\), so the degree of the
+compositum with the Galois closure of \(N\) is the product of the degrees. Hilbert
+irreducibility over the finitely generated Hilbertian field \(B\), away from the
+branch and exceptional loci, retains this full degree on a fibre. This proves the
+claim.
+
+Consider any finite diagram of admissible fields and embeddings. Take \(N\) to contain
+\(L\) and the normal closures of all fields in the diagram. For \(A_*\) as above, the
+algebras \(E\otimes_B A_*\) are fields disjoint from \(L\), since \(A_*\) is disjoint
+also from \(EL\). They are admissible, as is \(A_*\). Every arrow in the diagram
+tensors with the identity of \(A_*\). Choose a potential at \(A_*\). At each \(E\)
+take the unique potential whose image at \(E\otimes_B A_*\) equals the image from
+\(A_*\). Functoriality and bijectivity make these choices compatible with all given
+arrows, even parallel embeddings. This includes diagrams in which fields intersect one
+another.
+
+The product of the finite sets \(\mathcal P_E\), using fields in an algebraic closure,
+is compact and each arrow imposes a closed condition. Finite satisfiability proves the
+lemma.
+\end{proof}
+
+In particular, the value at a fixed divisorial valuation displayed on any admissible
+cover is independent of the model and is preserved under passage to a common
+admissible prolongation. We will use this compatibility to obtain a single value at
+each fixed horizontal divisor.
+
+\section{Lifting valuations to admissible fields}\label{sec:lifts}
+
+A valuation on a cyclic extension is \emph{stable} if the cyclic
+group preserves its valuation ring. We need to lift stable valuations
+with finite residue fields at full flags and irrational monomial
+valuations, and with global residue fields at divisors. The latter
+include number fields at the horizontal ends.
+
+\subsection{A point over a tame valued field}\label{sec:valued}
+
+Recall that a pseudo-algebraically closed field (PAC field) has a
+rational point on every geometrically integral variety. We use tame
+valued fields in the sense of Kuhlmann~\cite{Kuhlmann}.
+
+\begin{lemma}\label{lem:tame}
+Let \(M\) be a nontrivially valued tame field of characteristic zero
+with divisible value group and pro-\(\ell\) absolute Galois group.
+Suppose its residue field \(u\) is perfect PAC or algebraic over a
+finite field. Then every smooth projective geometrically integral
+\(Y/M\) with \(\ell\nmid\chi(Y,\OO_Y)\) has an \(M\)-point.
+\end{lemma}
+
+\begin{proof}
+Over \(u\) and over every finite extension, the index of a nonempty proper scheme,
+defined as the gcd of the degrees of its closed points, divides its coherent Euler
+characteristics. Indeed geometrically integral varieties have index one by PAC or,
+over algebraic extensions of finite fields, by descent to a finite field and points
+over all sufficiently large finite degrees~\cite{LW}. PAC passes to finite separable
+extensions by taking the Weil restriction of a geometrically integral affine open,
+which becomes a product of conjugates.
+
+To see the index assertion in general, use the filtration of coherent classes by
+support dimension, generated by the structure sheaves of integral closed subschemes.
+On normalizing such a subscheme the error has smaller support. The normalization is
+geometrically integral over the algebraic constants of its function field by
+perfectness, and these constants act everywhere by normality. Their degree is a
+multiple of the index of the original scheme by pushforward of cycles, and divides the
+Euler characteristic of the normalization by the vector space structure on cohomology.
+Induction gives the assertion. This is the index dévissage of
+Wittenberg~\cite[\S2]{Wit}.
+
+Put \(R=\OO_M\), \(K'=M(Y)\). Consider integral projective \(R\)-models with marked
+function field \(K'\) whose generic fibres are smooth projective and birational to
+\(Y\). They are directed under domination inducing the identity on \(K'\). For
+finitely many take the closure of the joint generic graph, resolve the generic graph
+in characteristic zero, include a projective embedding of the resolution, then close
+its graph over \(R\). Dominating maps are unique by separatedness. The Euler
+characteristic of the structure sheaf is a birational invariant of smooth projective
+varieties in characteristic zero.
+
+On each model the special and generic Hilbert polynomials agree. In a projective
+embedding, contract the homogeneous ideal from the generic fibre. Each graded piece of
+the quotient is finitely generated torsion free over a valuation ring and hence free,
+and on either field fibre saturation does not affect the eventual Hilbert polynomial.
+Evaluating the polynomial at zero proves equality of Euler characteristics. This proof
+works for non-noetherian valuation rings of arbitrary rank.
+
+Thus every special fibre has index prime to \(\ell\). Since \(G_u\) is a quotient of
+\(G_M\) and \(u\) is perfect, all closed point degrees are powers of \(\ell\). There
+is a \(u\)-point on every special fibre. There are compatible special points on all
+the models over some elementary extension \(u^*\) of \(u\). Indeed finite collections
+of their incidence conditions are satisfied by projecting a point from a dominating
+model, so apply compactness with the elementary diagram of \(u\). These are field
+conditions on projective charts on the fibres.
+
+The local rings at their image points form a directed union \(R'\subset K'\), with
+compatible local maps into \(u^*\). For any \(z\in (K')^\times\) include the graph of
+the map to \(\mathbf P^1\) given by \(z\) in the generic resolution construction. A
+chart at its centre puts \(z\) or \(z^{-1}\) in \(R'\). Thus \(R'\) is a valuation
+ring extending \(R\). Its centre on \(R\) is the closed point, so the inverse of an
+element in the maximal ideal of \(R\) cannot belong to \(R'\). Its residue embeds
+between \(u\) and \(u^*\), so \(u\) is existentially closed in it. The nonzero
+divisible ordered group of \(M\) is existentially closed in the extended value group,
+by passing to its divisible hull and using quantifier elimination for nontrivial
+divisible ordered abelian groups.
+
+The existential Ax--Kochen--Ershov theorem for tame fields
+\cite[Theorem~1.4 and its proof]{Kuhlmann} now applies. For clarity,
+one can also arrange a tame upper field. Enlarge \(K'\) by adjoining
+prime roots of elements whose values lack the corresponding division,
+and in residue characteristic \(p>0\) by adjoining \(p\)-th roots of
+units whose residues lack such a root. In the first operation the
+ramification index accounts for the whole prime degree. In the second
+the purely inseparable residue degree does so. Iterating and taking
+unions gives a divisible group and a perfect residue field still
+embeddable in \(u^*\), since \(u^*\) is perfect. A maximal immediate
+extension is henselian and defectless, hence tame here. Both existential
+conditions persist. Applying the theorem in this extension gives
+existential closedness of \(M\) in \(K'\). The generic point solves the equations of
+an affine open of \(Y\) in \(K'\). They have a solution in \(M\), as claimed.
+\end{proof}
+
+\subsection{Stable prolongations and comparison}\label{sec:subgroups}
+
+Let \(w\) be a nontrivial stable valuation of \(L\), let \(v=w|_B\), \(U=\kappa(v)\).
+Extend \(w\) to an algebraic closure \(\mathcal A\) of \(B\). Its decomposition group
+\(\mathcal D\) over \(B\) has surjections
+\[
+  G_U \ \xleftarrow{\ \pi\ }\ \mathcal D
+                         \xrightarrow{\ r\ } G .
+\]
+Both maps are open since they are continuous surjections of profinite groups. The
+first is residue reduction over the henselization. The second follows by lifting an
+automorphism of \(L\) and adjusting by conjugacy of prolongations over \(L\).
+
+\begin{lemma}\label{lem:lifting}
+\textup{(i)} If \(U\) is finite or a global field, there exists a stable prolongation of
+\(w\) on \(E_0L\) for an admissible \(E_0\).
+
+\textup{(ii)} If \(U\) is a global field and \(w_i\) are stable lifts to \(E_iL\) for two
+admissible \(E_i\), one may find a third such lift \(w_0\) and, for each \(i=1,2\),
+equivariant embeddings of valued fields over \(L\)
+\begin{equation}\label{eq:comparison}
+  (E_iL,w_i)\ \longrightarrow\ (E_{0i}L,w_{0i})
+                              \longleftarrow\ (E_0 L,w_0),
+\end{equation}
+where \(E_{0i}\) is admissible and \(w_{0i}\) stable. The two middle fields may be different.
+\end{lemma}
+
+\begin{proof}
+For a closed pro-\(\ell\) subgroup \(J\subset\mathcal D\) with \(r(J)=G\) and
+\(\pi|_J\) injective, \(M=\mathcal A^J\) is henselian, since it contains the
+henselization with the given valuation. It has trivial absolute inertia by injectivity
+of the residue action on \(J\). An automorphism acting trivially on the separable
+closure of \(U\) acts trivially on its algebraic closure. The residue of \(\mathcal
+A\) is that algebraic closure. The unramified extension correspondence thus makes
+every finite extension of \(M\) unramified of full separable residue degree. In
+particular \(M\) is tame, its value group is divisible by taking roots, and its
+residue is perfect by taking \(p\)-th roots of units in positive residue
+characteristic. Hence
+\begin{equation}\label{eq:residue}
+  \kappa(M)=((U^s)^{\pi(J)})^\mathrm{perf}.
+\end{equation}
+Here the residue Galois group is the full group over \(\kappa(M)\) by henselianity.
+If~\eqref{eq:residue} is PAC or algebraic over a finite field, Lemma~\ref{lem:tame}
+gives a point of \(Y\) over \(M\). Its coordinates descend to \(E_0/B\) finite in
+\(M\). Surjectivity onto \(G\) makes \(E_0\) disjoint from \(L\) and makes the induced
+valuation of \(E_0L\) stable.
+
+For \(U\) finite, choose \(g\in r^{-1}(\tau)\) whose reduction has nonzero
+\(\Z_\ell\)-coordinate in \(\widehat{\Z}\). This is possible by openness. The
+pro-\(\ell\) factor of its procyclic closure maps onto \(G\) and injects under
+reduction, since its reduction is infinite procyclic pro-\(\ell\). Take that factor
+for \(J\).
+
+\emph{Global residue fields.} Suppose \(U\) is global. For comparison, embed each
+\(E_iL\) into \(\mathcal A\) over \(L\) inducing the given valuation, by conjugacy.
+For each \(i\) the conditions
+\[
+  g_i\in\mathcal D,\qquad r(g_i)=\tau,\qquad
+                                      g_i|_{E_i}=1
+\]
+give a nonempty open set, by stability and lifting the generator over \(E_i\). For
+existence alone omit the last conditions. We require a pair in the two open images
+under \(\pi\) that freely generates a free profinite group on these generators and has
+PAC common fixed field in \(U^s\).
+
+We give the Hilbertian argument for this choice~\cite{FJ}. For every finite separable
+\(U'/U\) in \(U^s\) and every geometrically integral affine \(U'\)-variety require
+that at least one element fail to fix \(U'\) pointwise or both fix a common separable
+point. These alternatives are open. They are dense by refining a specification to a
+common finite Galois extension \(N/U\) containing \(U'\). If both prescribed
+restrictions fix \(U'\), Hilbert specialization of a generically finite separating
+projection on a smooth open gives a separable closed point disjoint from \(N\) over
+\(U'\), as in~\sect{sec:potentials}. Thus both restrictions extend fixing its
+coordinates. Dimension zero is immediate.
+
+For each finite group with a marked generating pair, require a finite quotient in
+which the images generate a copy with this marking. This condition is also open and dense. Embed the
+group in a symmetric group and use the regular symmetric extension of independent
+roots over their elementary symmetric functions, specializing by Hilbert
+irreducibility disjointly from the given \(N\). The two permutations can be prescribed
+independently of the original conditions. Both kinds of global fields are countable
+and Hilbertian. Baire's theorem in \(G_U^2\) gives the desired pair in the given open
+rectangle. The common fixed field is PAC by descent of equations to finite
+subextensions. The pair freely generates a free profinite group since every
+nonidentity element of the free profinite group is detected in a finite marked
+quotient.
+
+Lift the pair subject to the open conditions. For \(H=\overline{\langle
+g_1,g_2\rangle}\) the composite from the free profinite group on two generators onto
+\(H\) and then onto \(\pi(H)\) is an isomorphism. Hence \(\pi\) injects on \(H\). Take
+an \(\ell\)-Sylow \(J\) of \(H\). It maps onto \(G\), and \((U^s)^{\pi(J)}\) is
+separable algebraic over the PAC common fixed field. This preserves PAC by Weil
+restriction and passage to unions. Perfection preserves it by taking a sufficiently
+high Frobenius power of the coefficients and then taking roots of the coordinates.
+Thus the residue field in~\eqref{eq:residue} is PAC, giving \(E_0,w_0\).
+
+\emph{Comparison.} For each \(i\), take the pro-\(\ell\) component \(u_i\) of \(g_i\)
+in its procyclic closure. It fixes \(E_i\) and maps to \(\tau\). Choose \(s_i\in H\)
+with \(s_i u_i s_i^{-1}\in J\) by profinite Sylow conjugacy. We choose the two
+conjugators separately. For each \(i\), the conjugate fixes
+\[
+  E_{0i}=E_0\,s_i(E_i)
+\]
+and still maps to \(\tau\) by commutativity of \(G\). This proves disjointness and
+stability there, and \(Y\) has a point over \(E_0\). Before applying \(s_i\) to
+\(E_iL\) act by the automorphism over \(E_i\) that induces \(r(s_i)^{-1}\) on \(L\).
+Stability preserves \(w_i\) in this operation and \(s_i\in\mathcal D\) preserves the
+ambient valuation. This gives~\eqref{eq:comparison} with embeddings fixing \(L\).
+\end{proof}
+
+\subsection{Values on divisors}\label{sec:values}
+
+For every fixed divisor on \(T\) or an equivariant refinement, lift its valuation to
+an admissible cover by Lemma~\ref{lem:lifting}. Its residue on restriction to \(B\) is
+global, a number field for a horizontal divisor and a global function field for a
+vertical one. On a suitable model the lift is a divisor by finite normalization.
+Define \(f(V)\) to be the value of the chosen potential there. Any two lifts agree
+by~\eqref{eq:comparison} and Lemma~\ref{lem:compatible}, displaying the valuations on
+common dominating models. In both comparisons one uses the very same middle lift
+\(w_0\). In particular the value at a fixed horizontal divisor is a single value
+shared at all its finite places.
+
+\section{From a crossing to its two ends}\label{sec:crossings}
+
+Let \(P\) be an intersection on \(T\) of two fixed boundary components \(A_0,A_1\),
+with \(P\) fixed, \(A_0\) vertical and \(A_1\) vertical or a marked horizontal. Take
+parameters \(x,y\) for these components at \(P\). Let \(\Delta_0=\omega(A_0P)\),
+\(\Delta_1=\omega(PA_1)\), using antisymmetry. We will prove
+\begin{equation}\label{eq:ends}
+  f(A_1)-f(A_0)=\Delta_0+\Delta_1.
+\end{equation}
+The argument allows the two endpoints to lift to different point fields.
+
+For \(0<t<1\) let \(v_t\) be the monomial valuation giving \(x,y\) weights \(1-t,t\),
+respectively, and use the divisorial valuations \(v_0,v_1\) at the ends. We identify
+valuations up to positive scaling. Put
+\[
+  j(0)=0,\qquad j(t)=\Delta_0\ (0<t<1),\qquad
+ j(1)=\Delta_0+\Delta_1 .
+\]
+This is the integral along a subdivided path after pullback from \(T\). Every interior
+ray and every new intersection projects to \(P\). Thus only the first and last
+incidences can have nonzero pullback.
+
+\subsection{Monomial valuations and their images}\label{sec:rays}
+
+To construct these valuations in the possibly mixed-characteristic local ring at
+\(P\), proceed as follows. Filter it by the ideals generated by monomials of weight at
+least a given number. The associated graded ring for positive weights is the
+polynomial ring in the initials of \(x,y\) over \(\kappa(P)\) with the given grading.
+Indeed the ordinary maximal-ideal graded ring is polynomial by regularity. Using fixed
+residue representatives, expand uniquely modulo each power of the maximal ideal in
+increasing total degree. Replacing coefficients by representatives introduces errors
+of higher weight on the same term, and only finitely many monomials have bounded
+weight. Equivalently the ideal at each cutoff consists of expansions supported on the
+upward-closed set of exponents of the indicated weights, as is seen modulo a
+sufficiently high ordinary power. This gives the graded description and
+multiplicativity. Both parameters are stable up to a unit, so each valuation is
+stable.
+
+For irrational \(t\) the initial monomial is unique, and in a fraction of equal
+weights the exponents coincide. The residue is \(\kappa(P)\). For rational \(t\) the
+primitive nonnegative integral weight vector describes a ray. Blowing up the
+intersection of adjacent rays inserts the sum of their primitive vectors. Adjacent
+vectors remain unimodular and subtracting the smaller positive coordinate from the
+larger in this basis extracts every given rational ray after finitely many steps.
+Every inserted divisor is vertical and the new crossings on the path are fixed. Thus
+\(f(v_t)\) is defined by~\sect{sec:values} at all rational \(t\), endpoints included.
+
+Suppose on an admissible model mapping to \(T\) there is a fixed crossing above \(P\)
+with individually fixed branches \(u,z\) and
+\begin{equation}\label{eq:matrix}
+  x=\epsilon u^a z^b,\qquad y=\eta u^c z^d,\qquad
+        M=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad ad-bc\ne0,
+\end{equation}
+with units \(\epsilon,\eta\) and nonnegative exponents. The source segment maps
+monotonically onto the interval of column slopes, where \(\lambda(r,s)=s/(r+s)\).
+Values transform by \(M\), and exponents of monomials by \(M^{\mathsf T}\). Distinct
+exponents remain distinct, so even at ties the interior initial polynomial cannot
+cancel.
+
+At a column with both entries positive the lowest order along that divisor occurs for
+finitely many terms. After removing the common parameter power, their reductions have
+distinct orders in the other parameter at the crossing, so the term of least such
+order survives. At an axial column one parameter is a unit at the generic point of the
+branch, so the branch maps onto the indicated divisor and its valuation restricts to
+that divisor up to scale. These observations prove the claim including the endpoints.
+The fractional linear map has rational inverse on rational rays.
+
+For any rational \(s,t\) in this closed image interval we have
+\begin{equation}\label{eq:interval}
+  f(v_t)-f(v_s)=j(t)-j(s).
+\end{equation}
+Indeed one can display both inverse rays on a single subdivision of the fixed crossing
+and integrate the pulled-back potential along the path between them. The values agree
+with the descended ones by~\sect{sec:values}. Each interior ray projects to \(P\) on
+\(T\). The end incidences project exactly as in the definition of \(j\), also when the
+determinant is negative. This applies as well to a crossing over a subdivision by
+composing the matrices.
+
+\subsection{Neighbourhoods at every real slope}\label{sec:slopes}
+
+Define \(g(t)=f(v_t)-j(t)\) on \(\Q\cap[0,1]\). We need neighbourhoods in the real
+interval, since rational neighbourhoods alone would permit a jump at an irrational
+cut.
+
+At an irrational \(t\), apply Lemma~\ref{lem:lifting} to \(v_t\), whose restriction to
+\(B\) has finite residue. Resolve an admissible model with the centre of a stable
+prolongation, with the reduced inverse boundary in strict normal crossings. The centre
+is a fixed closed point, since the rational rank is two and any nontrivial valuation
+centred at a divisor on a regular surface agrees with its DVR. In the factorial local
+ring \(x,y\) are monomials times units in at most two boundary parameters. A single
+branch or singular exponent matrix would give a rational value ratio. Thus there are
+two branches as in~\eqref{eq:matrix}. They cannot be interchanged, since the two
+orders of each stable parameter would then agree and the columns would coincide. Both
+parameter values are positive, so \(t\) lies strictly between the column slopes.
+Formula~\eqref{eq:interval} gives a neighbourhood with \(g\) constant on its rational
+part. Only the position of the prolongation between the two rays is used.
+
+At rational \(t\) display its divisor on a subdivision, and on each available side let
+\(R\) be the crossing with the neighbouring ray. Compose its divisor valuation with
+the point valuation at \(R\) on the normalized divisor. This stable rank-two valuation
+has finite residue. In particular at a horizontal end the second valuation is the
+chosen finite place on the number field, and the first is trivial on the constants.
+Use Lemma~\ref{lem:lifting} on the composite valuation. The stable prolongation has a
+unique rank-one coarsening extending the original first valuation since the ordered
+value group extends by finite index. Normalize the subdivision in the new field, and
+resolve the inverse boundary equivariantly, retaining the divisor \(W\) of that
+coarsening. The second valuation selects a fixed point on \(W\) above \(R\).
+
+At \(R\) take parameters \(x_0,y_0\) for the starting and neighbouring rays. Along
+\(W\) their orders are \(a>0,0\). Yet \(y_0\) vanishes at the selected point, so there
+is a second boundary component with positive order \(d\) on \(y_0\). It is unique
+there and fixed. In these coordinates the columns are \((a,0),(b,d)\) with \(b\ge0\).
+If \(w,w'\) are the starting and neighbouring primitive vectors in the original
+coordinates, the composite columns are \(aw,bw+dw'\). Their determinant is
+\(ad\det(w,w')\ne0\). The second slope lies strictly on the required side.
+Formula~\eqref{eq:interval} therefore supplies a one-sided interval of positive width
+starting at \(t\). At an interior ray both sides use the same value at \(t\)
+by~\eqref{eq:comparison}. This proves the neighbourhood assertion, including the two
+ends.
+
+Every nonempty overlap of these relatively open intervals contains a rational point.
+The constants therefore agree on overlaps, and connectedness of the real interval
+makes them one constant. Evaluating the resulting identity \(g(0)=g(1)\)
+gives~\eqref{eq:ends}.
+
+\section{Cancellation and cyclic descent}\label{sec:descent}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:cyclic}]
+Every horizontal incidence of nonzero weight in \(\rho_T(b)\) belongs to a marked
+divisor. At a point of a marked divisor the only other possible nonzero incidence is
+the one vertical branch. At other used points there are at most two vertical branches.
+Balance excludes just one nonzero edge. Thus each used point contributes the pairing
+of a two-edge walk as in~\sect{sec:crossings}. If the weight in the direction of the
+walk is \(c_P\), its contribution to~\eqref{eq:separate} is
+\[
+  c_P(\Delta_0+\Delta_1)=c_P\bigl(f(A_1)-f(A_0)\bigr).
+\]
+In the finite sum the coefficient of each divisor value is the negative of its
+divergence, zero by~\eqref{eq:global} and~\eqref{eq:fixed}. This uses the horizontal
+equations globally and the common value at every place of a horizontal divisor. The
+contradiction to~\eqref{eq:separate} proves~\eqref{eq:cyclic}.
+\end{proof}
+
+\begin{corollary}\label{cor:cyclic}
+Under the hypotheses of Proposition~\ref{prop:cyclic},
+\begin{equation}\label{eq:incl}
+  K^+(B)\ \subseteq\ N_{L/B}K(L)+N(Y/B).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The image of any class in \(K^+(B)\) under~\eqref{eq:norm} lies in \(R_0(B)\). Lift
+each summand in~\eqref{eq:cyclic} by~\eqref{eq:norm} over the corresponding admissible
+field and take its norm. The remainder is in the kernel of~\eqref{eq:norm}.
+\end{proof}
+
+If \(B\) has no orderings then \(K^+(B)=K(B)\). The inclusion~\eqref{eq:incl} allows
+arbitrary ramification as well as constant extensions.
+
+\section{Arbitrary Euler characteristics}\label{sec:euler}
+\subsection{Reduction at a fixed prime}\label{sec:prime}
+
+Write a subscript \((\ell)\) for tensoring with \(\Z_{(\ell)}\).
+First suppose \(Y/B\) is smooth projective geometrically integral of Euler
+characteristic prime to \(\ell\), and \(i\in B\). Take a finite Galois extension
+\(P/B\) with \(Y(P)\ne\varnothing\) and an \(\ell\)-Sylow \(J\) of its Galois group. A
+subnormal series of \(J\) gives a tower of cyclic degree-\(\ell\) steps from \(P^J\)
+to \(P\). At the top every element is a point norm. Down the tower
+use~\eqref{eq:incl}, since there are no orderings and the Euler characteristic is
+unchanged. Norms of point norms are point norms by transitivity. Thus
+\(K(P^J)=N(Y_{P^J}/P^J)\), and \([P^J:B]\) kills the original quotient by the
+projection formula. This degree is prime to \(\ell\).
+
+For arbitrary \(B\), apply that conclusion over \(B(i)\). If \(\ell\) is odd, the
+degree divides two, so the entire quotient vanishes locally at \(\ell\). For
+\(\ell=2\) and \(i\notin B\), apply~\eqref{eq:incl} once, to \(B(i)/B\). Its first
+summand lies in \(N(Y/B)_{(2)}\) by the result over \(B(i)\). This proves
+\begin{equation}\label{eq:localized}
+  \begin{cases}
+ K(B)_{(\ell)}=N(Y/B)_{(\ell)} &(\ell\ne2),\\
+ K^+(B)_{(2)}\subset N(Y/B)_{(2)} &(\ell=2).
+ \end{cases}
+\end{equation}
+In the second line the whole group is covered when \(D_Y=\varnothing\), by
+Lemma~\ref{lem:sheet}. The same argument works for any scheme satisfying the second
+inclusion.
+
+\emph{Reduction to smooth projective sources.} For any proper \(Z/B\) and coherent
+\(\mathcal F\), \(\chi(Z,\mathcal F)\) is an integral linear combination of
+\(\chi(W,\OO_W)\) with \(W\) smooth integral projective over \(B\) mapping to \(Z\).
+Filter the Grothendieck group of coherent sheaves by dimension of support. It is
+generated by structure sheaves of integral closed subschemes by generic lengths and
+localization. Use Chow's lemma and resolution in characteristic zero~\cite{Hir} to
+replace each by a smooth projective birational modification. Its alternating direct
+image differs from the structure sheaf by a class of smaller support, since the map is
+an isomorphism on a dense open. Apply Leray and induction. This also covers nonreduced
+schemes.
+
+For \(Y\) projective of Euler characteristic prime to \(\ell\), take one such \(W\to
+Y\) with Euler characteristic prime to \(\ell\). The full constants \(B'\) of
+\(B(W)/B\) act on \(W\) by normality. Over \(B'\) it is smooth projective
+geometrically integral, and
+\[
+  \chi_B(\OO_W)=[B':B]\chi_{B'}(\OO_W).
+\]
+In particular the degree is prime to \(\ell\). Restrict the appropriate classes
+of~\eqref{eq:localized} to \(B'\), apply the result over \(B'\) and take the norm
+back. Restriction preserves the zero signatures. The projection formula and the map
+\(W\to Y\) now give~\eqref{eq:localized} for \(Y\). When \(D_Y=\varnothing\) we apply
+Lemma~\ref{lem:sheet} on \(Y\) itself, without requiring a real point to lift to the
+modification.
+
+\subsection{Symmetric powers and the factor at two}\label{sec:symmetric}
+
+Let \(Y\) be projective with \(c=\chi(Y,\OO_Y)\ne0\). Set \(s=\ell^{v_\ell(c)}\). For
+\(Y^{(n)}=Y^n/\mathfrak S_n\), with \(Y^{(0)}=\Spec B\), one has
+\begin{equation}\label{eq:series}
+  \sum_{n\ge0}\chi(Y^{(n)},\OO)T^n=(1-T)^{-c}.
+\end{equation}
+The projective finite quotient has structure sheaf the invariants of the finite
+pushforward. Taking invariants is exact in characteristic zero. By Künneth, the Euler
+series is that of the graded symmetric tensors of \(H^*(Y,\OO_Y)\), using the
+cohomological sign for permutations. Each even basis vector contributes \(1/(1-T)\)
+and each odd one \(1-T\). Modulo \(\ell\),~\eqref{eq:series} is \((1-T^s)^{-c/s}\),
+whose coefficient at \(T^s\) is \(c/s\) modulo \(\ell\), also for negative \(c\).
+Thus~\eqref{eq:localized} applies to \(Y^{(s)}\).
+
+A point on \(Y^{(s)}\) over \(E\) gives a Galois-stable multiset of \(s\) geometric
+points, hence an effective zero-cycle of degree \(s\) on \(Y_E\) in characteristic
+zero. Restricting a Milnor class to the fields of those points and taking norms with
+multiplicities gives
+\begin{equation}\label{eq:cycle}
+  s N(Y^{(s)}/B)\subset N(Y/B).
+\end{equation}
+For \(\ell=2\) and \(c\) even, \(s\) is even and \(Y^{(s)}\) has a point over every
+real closure, by taking \(s/2\) copies of a point and its conjugate over the algebraic
+closure. Nonemptiness follows from \(c\ne0\). Thus Lemma~\ref{lem:sheet} gives the
+whole group in~\eqref{eq:localized} for this symmetric power. As \(c/s\) is a unit in
+\(\Z_{(\ell)}\), the factor \(s\) in~\eqref{eq:cycle} suffices. It follows
+from~\eqref{eq:localized}--\eqref{eq:cycle} at each prime that
+\begin{equation}\label{eq:projective}
+  cK^+(B)\subset N(Y/B),\qquad
+                 cK(B)\subset N(Y/B)\quad\text{if }2\mid c.
+\end{equation}
+Membership is detected after localization at every prime in the quotient abelian
+group. The case \(c=0\) is immediate.
+
+\subsection{Coherent sheaves on proper schemes}\label{sec:devissage}
+
+\begin{proof}[Proof of Theorems~\ref{thm:criterion} and~\ref{thm:quotient}]
+For the original \(X,\mathcal E\) take \(c=\sum n_j c_j\) by~\sect{sec:prime} with
+\(c_j=\chi(W_j,\OO_{W_j})\), \(W_j\to X\) smooth integral projective sources. Their
+point norms are contained in \(N(X/B)\). The first inclusion of~\eqref{eq:projective}
+yields~\eqref{eq:plus}.
+
+If \(c\) is even and all \(c_j\) are even, use their second inclusions as well. If any
+\(c_j\) is odd, then \(K^+(B)_{(2)}\subset N(X/B)_{(2)}\) by its first inclusion.
+Since \(2K(B)\subset K^+(B)\), the even integer \(c\) kills the entire quotient at
+two. At every odd prime the same conclusion follows from~\eqref{eq:plus} and
+\(2K(B)\subset K^+(B)\). This proves the even case in full generality.
+
+For odd \(c\) use Lemma~\ref{lem:sheet} as in~\sect{sec:signs}. This
+proves~\eqref{eq:test}. We established exactness of~\eqref{eq:quotient}
+in~\sect{sec:signs}, and~\eqref{eq:plus} shows that \(c\) annihilates
+the left term. The description of the localization map~\eqref{eq:localize}
+in~\sect{sec:arch} now gives the archimedean formulation.
+\end{proof}
+
+\section{Examples and limits of the criterion}\label{sec:examples}
+
+All the examples below have \(B=\Q(t)\). They distinguish the
+orderings of \(B\), the orderings after extension of constants to
+\(\R\), and the information retained by an Euler multiple.
+
+\subsection{Two conics}
+
+For the conic \(X\colon x^2+y^2+z^2=0\) of Corollary~\ref{cor:strong},
+one has \(D_X=\Omega_B\). The obstruction to \(\{-1,-1\}\) can be seen
+directly. For every finite extension \(E/B\) with \(X(E)\ne\varnothing\),
+the algebra \(E\otimes_B B_P\) has only algebraically closed factors.
+Their Milnor groups modulo two vanish. Base change for transfer therefore
+kills the image of \(N(X/B)\) in \(K(B_P)/2\), whereas the quaternion
+algebra of \(\{-1,-1\}\) has invariant \(1/2\). For an explicit point
+norm, let \(E=B(\sqrt{-2})\). The point \([1:1:\sqrt{-2}]\) lies on
+\(X_E\) and the projection formula gives
+\[
+ N_{E/B}\{1+\sqrt{-2},t\}=\{3,t\}.
+\]
+
+Now consider \(X_t\colon x^2+y^2=t z^2\). Over a real closure the
+conic has a point exactly when \(t\) is positive. Hence
+\[
+ D_{X_t}=\{P\in\Omega_B\mid t<_P0\}.
+\]
+Both signs occur over the same real place of \(\Q\). The class
+\(\{t,-1\}\) is obstructed at every negative ordering, while
+\(\{-t,-1\}\) is a point norm. Indeed \(B(\sqrt t)\) carries the point
+\([\sqrt t:0:1]\), and
+\(N_{B(\sqrt t)/B}\{\sqrt t,-1\}=\{-t,-1\}\).
+
+\subsection{A local class that does not descend}
+
+Return to the first conic and take a transcendental \(u\in\R\).
+The substitutions \(t=u+\varepsilon\) and \(t=u-\varepsilon\) into
+\(\R((\varepsilon))\), with \(\varepsilon\) a positive infinitesimal,
+give orderings of \(\R(t)\) that agree on \(\Q(t)\). Indeed, no
+nonzero rational polynomial vanishes at \(u\). The local class
+\(\{t-u,-1\}\) has distinct signatures at these orderings. Local point
+norms have zero signature at both. Thus the class in the local quotient
+lies outside the image of \eqref{eq:localize}. This illustrates the
+condition of constancy on fibres in \sect{sec:arch}.
+
+\subsection{The Euler multiplier}
+
+Let \(E=\Q(\sqrt 2)(t)\) and \(X=\Spec E\). Every real closure of
+\(B\) contains a square root of \(2\), so \(D_X=\varnothing\).
+By transitivity \(N(X/B)=N_{E/B}K(E)\). The Milnor residue of
+\(\{3,t\}\) at \(t=0\) is \(3\), with the parameter last. The unique
+prolongation to \(E\) has residue field \(\Q(\sqrt 2)\). Compatibility
+of the tame symbol with transfer would make \(3\) a norm from
+\(\Q(\sqrt 2)\) if \(\{3,t\}\) were a point norm. But \(3\) is inert
+in that field and the \(3\)-adic valuation of every such norm is even.
+Thus \(\{3,t\}\notin N(X/B)\), although all real tests vanish. Here
+\(\chi(X,\OO_X)=2\), and twice the class is a norm by the projection
+formula.
+
+\subsection*{Scope and methods}
+
+The argument uses an arithmetic surface as a model of a curve over a
+number field. Its horizontal reciprocity equations and the description
+of its vertical residues by Brauer invariants are essential. A model
+of a surface over a \(p\)-adic field has dimension three. The argument
+gives no corresponding assertion for \(K_3^M\) of such a surface.
+
+The use of fixed graphs, tame valued fields, intervals of valuations
+and symmetric powers grew out of the authors' work on \(p\)-adic curves
+and towers of local fields. We have given the arguments needed here
+in full. The accompanying finite computations illustrate steps of
+the proof and do not establish the field-theoretic results.
+
+\subsection*{Author contributions and AI disclosure}
+
+\begingroup
+\hyphenpenalty=10000
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par
+\endgroup
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.5em}
+
+\bibitem{FJ}
+M.~D. Fried and M. Jarden,
+\emph{Field Arithmetic}, 3rd ed.,
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 11,
+Springer, Berlin, 2008.
+
+\bibitem{Hir}
+H. Hironaka,
+Resolution of singularities of an algebraic variety over a field of
+characteristic zero, I and II,
+\emph{Ann. of Math.} (2) \textbf{79} (1964), 109--203 and 205--326.
+
+\bibitem{HW}
+Y. Hu and Z. Wu,
+On the Rost divisibility of henselian discrete valuation fields of
+cohomological dimension 3,
+\emph{Ann. K-Theory} \textbf{5} (2020), \S5.
+
+\bibitem{ILA}
+D. Izquierdo and G. Lucchini Arteche,
+On Kato and Kuzumaki's properties for the Milnor \(K_2\) of function
+fields of \(p\)-adic curves,
+\emph{Algebra Number Theory} \textbf{18} (2024), \S\S2--3.
+
+\bibitem{Jannsen}
+U. Jannsen,
+Hasse principles for higher-dimensional fields,
+\emph{Ann. of Math.} (2) \textbf{183} (2016), 1--71.
+
+\bibitem{Kahn}
+B. Kahn,
+Classes de cycles motiviques étales,
+\emph{Algebra Number Theory} \textbf{6} (2012), 1369--1407.
+
+\bibitem{Kato82}
+K. Kato,
+Galois cohomology of complete discrete valuation fields,
+in \emph{Algebraic \(K\)-Theory, Part II},
+Lecture Notes in Math. 967, Springer, Berlin, 1982, 215--238.
+
+\bibitem{Kato86}
+K. Kato,
+A Hasse principle for two dimensional global fields,
+\emph{J. reine angew. Math.} \textbf{366} (1986), 142--183.
+
+\bibitem{KK}
+K. Kato and T. Kuzumaki,
+The dimension of fields and algebraic \(K\)-theory,
+\emph{J. Number Theory} \textbf{24} (1986), 229--244.
+
+\bibitem{Kuhlmann}
+F.-V. Kuhlmann,
+The algebra and model theory of tame valued fields,
+\emph{J. reine angew. Math.} \textbf{719} (2016), 1--43.
+
+\bibitem{LW}
+S. Lang and A. Weil,
+Number of points of varieties in finite fields,
+\emph{Amer. J. Math.} \textbf{76} (1954), 819--827.
+
+\bibitem{Lipman}
+J. Lipman,
+Desingularization of two-dimensional schemes,
+\emph{Ann. of Math.} (2) \textbf{107} (1978), 151--207.
+
+\bibitem{Liu}
+Q. Liu,
+\emph{Algebraic Geometry and Arithmetic Curves},
+Oxford Graduate Texts in Mathematics 6,
+Oxford University Press, Oxford, 2002.
+
+\bibitem{MS}
+A.~S. Merkurjev and A.~A. Suslin,
+\(K\)-cohomology of Severi--Brauer varieties and the norm residue
+homomorphism,
+\emph{Math. USSR-Izv.} \textbf{21} (1983), 307--340.
+
+\bibitem{Milne}
+J.~S. Milne,
+\emph{Arithmetic Duality Theorems}, 2nd ed.,
+BookSurge, Charleston, SC, 2006.
+
+\bibitem{NSW}
+J. Neukirch, A. Schmidt and K. Wingberg,
+\emph{Cohomology of Number Fields}, 2nd ed.,
+Grundlehren der mathematischen Wissenschaften 323,
+Springer, Berlin, 2008.
+
+\bibitem{Voe}
+V. Voevodsky,
+Motivic cohomology with \(\Z/2\)-coefficients,
+\emph{Publ. Math. Inst. Hautes Études Sci.} \textbf{98} (2003), 59--104.
+
+\bibitem{Wit}
+O. Wittenberg,
+Sur une conjecture de Kato et Kuzumaki concernant les hypersurfaces
+de Fano,
+\emph{Duke Math. J.} \textbf{164} (2015), 2185--2211.
+
+\end{thebibliography}
+\end{document}

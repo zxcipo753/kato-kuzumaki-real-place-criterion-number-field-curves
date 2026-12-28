@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+type: dataset
+title: "Real places and Milnor norms for curves over number fields"
+message: "Please cite Peiwei Wu and Qian Peng when using this preprint and its accompanying finite checks."
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: qianpeng@student.unimelb.edu.au
+contact:
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: qianpeng@student.unimelb.edu.au
+version: "1.0.0"
+date-released: "2026-12-28"
+url: "https://github.com/zxcipo753/kato-kuzumaki-real-place-criterion-number-field-curves"
+repository-code: "https://github.com/zxcipo753/kato-kuzumaki-real-place-criterion-number-field-curves"
+abstract: >-
+  The preprint, its LaTeX source and finite computational checks accompany
+  a real-place criterion for Euler multiples in the second Milnor K-group
+  over all finite extensions of function fields of curves over number fields.
+  The criterion uses the orderings whose real closures admit no point
+  of the given proper scheme.
+keywords:
+  - arithmetic geometry
+  - Milnor K-theory
+  - Kato-Kuzumaki property
+  - Euler characteristics
+  - real places
+  - arithmetic surfaces
